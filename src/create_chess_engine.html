@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnightCode - Create a Chess Engine</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="index.html">home</a>
+    <a href="engine.html">chess engines</a>
+    <a href="chess_websites.html">chess websites</a>
+    <a href="create_chess_engine.html" class="active">
+        create chess engines
+    </a>
+
+</nav>
+
+
+<header>
+
+    <h1>Create a Chess Engine</h1>
+
+    <p>
+        Learn how chess engines work, discover useful programming
+        libraries and understand the algorithms behind chess AI.
+    </p>
+
+</header>
+
+
+<!-- INTRODUCTION -->
+
+<section>
+
+    <h2>What is a chess engine?</h2>
+
+    <div class="card">
+
+        <p>
+            A chess engine is a program that analyzes chess positions
+            and chooses moves. It generates legal moves, searches
+            possible variations and evaluates positions to find
+            the strongest move.
+
+            Modern engines combine efficient board representations,
+            search algorithms and evaluation functions.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRAMMING LANGUAGES -->
+
+<section>
+
+    <h2>Programming languages</h2>
+
+    <div class="card">
+
+        <h1>C++</h1>
+
+        <p>
+            C++ is one of the most popular languages for high-performance
+            chess engines. It offers excellent performance, control
+            over memory and efficient data structures.
+
+            Stockfish is primarily written in C++.
+        </p>
+
+        <p>
+            Best for: high-performance engines and advanced optimization.
+        </p>
+
+        <a href="https://github.com/official-stockfish/Stockfish"
+           class="button">Stockfish source code</a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>Rust</h1>
+
+        <p>
+            Rust is a compiled language offering performance comparable
+            to C++ with strong memory safety guarantees.
+
+            It is an interesting choice for building fast and reliable
+            chess engines.
+        </p>
+
+        <p>
+            Best for: performance, memory safety and modern development.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>C</h1>
+
+        <p>
+            C is a low-level language that provides precise control
+            over memory and data structures.
+
+            It is useful for understanding how efficient chess engines
+            work internally.
+        </p>
+
+        <p>
+            Best for: low-level programming and understanding performance.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>Python</h1>
+
+        <p>
+            Python is easy to learn and has many libraries for chess
+            programming, data analysis and machine learning.
+
+            It is an excellent language for prototypes and learning,
+            although pure Python is generally slower for intensive
+            chess searches.
+        </p>
+
+        <p>
+            Best for: learning, prototypes and machine learning.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>Go</h1>
+
+        <p>
+            Go is a compiled language with simple syntax and
+            built-in concurrency support.
+
+            It can be used to develop chess engines, chess tools
+            and network applications.
+        </p>
+
+        <p>
+            Best for: simple architecture and concurrent applications.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CHESS LIBRARIES -->
+
+<section>
+
+    <h2>Chess libraries and tools</h2>
+
+    <p>
+        Chess libraries provide useful functions such as legal move
+        generation, board representation, FEN parsing and PGN support.
+
+        They allow developers to focus on the engine's search
+        and evaluation instead of implementing every chess rule.
+    </p>
+
+
+    <div class="card">
+
+        <h1>python-chess</h1>
+
+        <p>
+            A popular Python library for chess programming.
+
+            It supports legal move generation, move validation,
+            FEN, PGN, chess variants, opening books and communication
+            with UCI chess engines.
+
+            It is an excellent starting point for Python chess projects.
+        </p>
+
+        <a href="https://github.com/niklasf/python-chess"
+           class="button">GitHub repository</a>
+
+        <a href="https://python-chess.readthedocs.io/"
+           class="button">Documentation</a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>chess-library</h1>
+
+        <p>
+            A fast, header-only C++17 chess library created by Disservin.
+
+            It provides board representation, legal move generation,
+            PGN support and various chess utilities.
+
+            It is designed to be useful for chess engines,
+            chess GUIs and data analysis tools.
+        </p>
+
+        <a href="https://github.com/Disservin/chess-library"
+           class="button">GitHub repository</a>
+
+        <a href="https://disservin.github.io/chess-library/"
+           class="button">Documentation</a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>fastchess</h1>
+
+        <p>
+            A command-line tool written primarily in C++17,
+            created by Disservin and contributors.
+
+            It allows developers to run matches and tournaments
+            between UCI chess engines.
+
+            It supports concurrent games, time controls,
+            opening books and engine testing.
+
+            It is particularly useful for comparing engine versions
+            and measuring playing strength.
+        </p>
+
+        <a href="https://github.com/Disservin/fastchess"
+           class="button">GitHub repository</a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>shakmaty - Rust</h1>
+
+        <p>
+            A Rust library for chess and chess variants.
+
+            It provides legal move generation, board representation,
+            FEN, SAN, UCI, bitboards and position hashing.
+
+            It is a useful choice for Rust chess programming projects.
+        </p>
+
+        <a href="https://github.com/niklasf/shakmaty"
+           class="button">GitHub repository</a>
+
+        <a href="https://docs.rs/shakmaty/"
+           class="button">Documentation</a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>dragontoothmg - Go</h1>
+
+        <p>
+            A fast chess move-generation library written in Go.
+
+            It uses magic bitboards and supports legal move generation,
+            FEN parsing, board positions, move application and
+            Zobrist hashing.
+
+            It is an interesting library for developers who want
+            to build a chess engine in Go.
+        </p>
+
+        <a href="https://github.com/dylhunn/dragontoothmg"
+           class="button">GitHub repository</a>
+
+        <a href="https://dylhunn.github.io/dragontoothmg/"
+           class="button">Documentation</a>
+
+    </div>
+
+</section>
+
+
+<!-- MINIMAX -->
+
+<section>
+
+    <h2>Minimax</h2>
+
+    <div class="card">
+
+        <p>
+            Minimax is a search algorithm used in two-player games.
+
+            It assumes that both players play optimally.
+
+            One player tries to maximize the evaluation score,
+            while the opponent tries to minimize it.
+
+            The engine explores possible moves and their responses
+            to determine which move leads to the best result.
+        </p>
+
+        <p>
+            MAX nodes represent the engine trying to maximize
+            the score.
+
+            MIN nodes represent the opponent trying to minimize
+            the score.
+        </p>
+
+        <pre>
+              MAX
+             /   \
+           MIN   MIN
+          /  \   /  \
+         3    5 2    9
+
+         Best score = 3
+        </pre>
+
+    </div>
+
+</section>
+
+
+<!-- NEGAMAX -->
+
+<section>
+
+    <h2>Negamax</h2>
+
+    <div class="card">
+
+        <p>
+            Negamax is a simplified variation of Minimax.
+
+            In a two-player zero-sum game such as chess,
+            the value of a position for one player is the
+            opposite of its value for the opponent.
+
+            Negamax takes advantage of this symmetry.
+
+            Instead of implementing separate MAX and MIN functions,
+            the same recursive function is used for both players.
+        </p>
+
+        <pre>
+        score(position) =
+            -negamax(opponent_position)
+        </pre>
+
+        <p>
+            Negamax is particularly convenient for chess engines
+            because it makes recursive search code simpler.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ALPHA BETA -->
+
+<section>
+
+    <h2>Alpha-Beta Pruning</h2>
+
+    <div class="card">
+
+        <p>
+            Alpha-Beta pruning is an optimization of Minimax
+            and Negamax.
+
+            It avoids exploring branches that cannot influence
+            the final decision.
+
+            Alpha represents the best score already guaranteed
+            for the maximizing player.
+
+            Beta represents the best score already guaranteed
+            for the minimizing player.
+        </p>
+
+        <p>
+            When alpha becomes greater than or equal to beta,
+            the remaining branch can be pruned.
+
+            This allows the engine to search deeper without
+            examining every possible position.
+        </p>
+
+        <p>
+            Alpha-Beta does not change the result of a correctly
+            performed Minimax search. It simply reduces
+            the number of positions that must be examined.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PST -->
+
+<section>
+
+    <h2>Piece-Square Tables (PST)</h2>
+
+    <div class="card">
+
+        <p>
+            Piece-Square Tables are arrays of values used
+            to evaluate the position of pieces on the chessboard.
+
+            Each square has a value depending on the piece
+            occupying it.
+
+            For example, a knight is generally more useful
+            in the center than on the edge of the board.
+        </p>
+
+        <p>
+            A pawn may receive a bonus for advancing,
+            while a king may prefer safety during the opening
+            and middle game.
+
+            The engine combines these positional bonuses
+            with material values to evaluate a position.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>Material values</h1>
+
+        <p>
+            A basic evaluation function can assign approximate
+            values to each piece.
+        </p>
+
+        <pre>
+Pawn   = 100
+Knight = 320
+Bishop = 330
+Rook   = 500
+Queen  = 900
+King   = invaluable
+        </pre>
+
+        <p>
+            These are illustrative centipawn values.
+            Real engines use more sophisticated evaluation systems.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- NNUE -->
+
+<section>
+
+    <h2>NNUE</h2>
+
+    <div class="card">
+
+        <p>
+            NNUE stands for Efficiently Updatable Neural Network.
+
+            It is a neural-network evaluation technique used
+            by modern chess engines, including Stockfish.
+
+            Instead of relying exclusively on manually designed
+            evaluation rules, NNUE uses a trained neural network
+            to evaluate chess positions.
+        </p>
+
+        <p>
+            Its main advantage is that its evaluation can be
+            updated efficiently after a move.
+
+            Rather than calculating every input from scratch,
+            the engine can update the relevant parts of the
+            network's internal state.
+        </p>
+
+        <p>
+            NNUE works together with search algorithms such as
+            Alpha-Beta. The neural network evaluates positions,
+            while the search algorithm explores possible moves.
+        </p>
+
+        <a href="https://github.com/official-stockfish/Stockfish"
+           class="button">Explore Stockfish</a>
+
+        <a href="https://stockfishchess.org/blog/2020/introducing-nnue-evaluation/"
+           class="button">Learn about NNUE</a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH VS EVALUATION -->
+
+<section>
+
+    <h2>Search vs Evaluation</h2>
+
+    <div class="card">
+
+        <h1>Search algorithms</h1>
+
+        <p>
+            Minimax, Negamax and Alpha-Beta determine which
+            moves and variations the engine should explore.
+
+            They are responsible for searching the game tree.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>Evaluation methods</h1>
+
+        <p>
+            Piece-Square Tables and NNUE estimate how good
+            a chess position is.
+
+            They provide the scores used by the search algorithm.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ROADMAP -->
+
+<section>
+
+    <h2>Building your first chess engine</h2>
+
+    <div class="card">
+
+        <h1>1. Board representation</h1>
+
+        <p>
+            Create a data structure representing the chessboard.
+            Learn about arrays, square indexing and bitboards.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>2. Legal move generation</h1>
+
+        <p>
+            Implement the movement rules for every piece.
+            Handle castling, en passant, promotions and check.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>3. Position evaluation</h1>
+
+        <p>
+            Start with material values and Piece-Square Tables.
+            The engine needs a way to estimate which positions
+            are better.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>4. Search algorithm</h1>
+
+        <p>
+            Implement Minimax or Negamax, then improve
+            the search with Alpha-Beta pruning.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>5. UCI protocol</h1>
+
+        <p>
+            Implement the Universal Chess Interface.
+            This allows your engine to communicate with
+            chess GUIs and other chess software.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h1>6. Testing and optimization</h1>
+
+        <p>
+            Test legal move generation with perft,
+            measure playing strength and optimize
+            the search and evaluation.
+        </p>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <p>
+        KnightCode © all right reserved
+    </p>
+
+    <a href="https://github.com/piratesboys/KnightCode">
+        View on GitHub
+    </a>
+
+</footer>
+
+</body>
+</html>
