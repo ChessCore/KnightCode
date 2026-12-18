@@ -1,0 +1,163 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #111214;
+    --surface: #191b1f;
+    --surface-hover: #22252a;
+    --border: #2a2c30;
+
+    --text: #eae8e2;
+    --muted: #92949a;
+    --accent: #d99a65;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    padding: 70px 10%;
+}
+
+/* HEADER */
+
+header {
+    max-width: 850px;
+    margin: 0 auto 85px;
+    padding-bottom: 55px;
+    border-bottom: 1px solid var(--border);
+}
+
+header::before {
+    content: "CHESS × COMPUTER SCIENCE";
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+header p {
+    color: var(--muted);
+    max-width: 620px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* SECTIONS */
+
+section {
+    max-width: 850px;
+    margin: 0 auto 18px;
+}
+
+/* CARDS */
+
+.card {
+    position: relative;
+    min-height: 170px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 30px 35px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition: background .25s ease,
+                border-color .25s ease,
+                transform .25s ease;
+}
+
+.card:hover {
+    background: var(--surface-hover);
+    border-color: #51463c;
+    transform: translateY(-3px);
+}
+
+.card p {
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    max-width: 550px;
+    margin-bottom: 22px;
+}
+
+/* BUTTONS */
+
+.button,
+.card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--accent);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: color .2s ease;
+}
+
+.button::after,
+.card a::after {
+    content: "↗";
+    font-size: 16px;
+    transition: transform .2s ease;
+}
+
+.button:hover,
+.card a:hover {
+    color: var(--text);
+}
+
+.button:hover::after,
+.card a:hover::after {
+    transform: translate(3px, -3px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    body {
+        padding: 45px 6%;
+    }
+
+    header {
+        margin-bottom: 50px;
+    }
+
+    header h1 {
+        font-size: 43px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
